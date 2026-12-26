@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Fika Coffee</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
@@ -17,12 +17,15 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { 
-                        primary: '#E86A33', 
-                        primaryDark: '#C55527', 
-                        cream: '#FDFBF7', 
-                        darkText: '#2C1E16',
-                        gold: '#D4AF37'
+                    colors: {
+                        primary: '#113024',
+                        primaryDark: '#0A1E16',
+                        pineLight: '#1B4937',
+                        cranberry: '#9B2335',
+                        cream: '#FDFBF7',
+                        darkText: '#1A241F',
+                        gold: '#E5C158',
+                        goldDeep: '#C59B27'
                     },
                     fontFamily: { heading: ['"Cormorant Garamond"', 'serif'], body: ['Jost', 'sans-serif'] }
                 }
@@ -31,25 +34,73 @@
     </script>
 
     <style>
-        body { background-color: #E86A33; color: #FDFBF7; -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
+        body {
+            background: linear-gradient(180deg, #081C14 0%, #113024 45%, #0B2118 100%);
+            background-attachment: fixed;
+            color: #FDFBF7;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: none;
+        }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        .item-card { background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
-        
+
+        .item-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.04) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(229, 193, 88, 0.24);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            cursor: pointer;
+        }
+        .item-card:hover {
+            border-color: rgba(229, 193, 88, 0.55);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(229, 193, 88, 0.07) 100%);
+        }
+
         @keyframes shine {
             0% { background-position: -200% center; }
             100% { background-position: 200% center; }
         }
         .btn-shine {
-            background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 70%);
+            background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 70%);
             background-size: 200% auto;
-            animation: shine 3s infinite linear;
+            animation: shine 3.2s infinite linear;
         }
+
+        @keyframes bulbTwinkleA {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+            50% { opacity: 0.45; filter: drop-shadow(0 0 2px currentColor); }
+        }
+        @keyframes bulbTwinkleB {
+            0%, 100% { opacity: 0.5; filter: drop-shadow(0 0 2px currentColor); }
+            50% { opacity: 1; filter: drop-shadow(0 0 9px currentColor); }
+        }
+        .bulb-a { animation: bulbTwinkleA 2.6s ease-in-out infinite; }
+        .bulb-b { animation: bulbTwinkleB 3.1s ease-in-out infinite; }
+
+        @keyframes ornamentSway {
+            0%, 100% { transform: rotate(-2.8deg); }
+            50% { transform: rotate(2.8deg); }
+        }
+        .ornament-sway { transform-box: fill-box; transform-origin: top center; animation: ornamentSway 4.6s ease-in-out infinite; }
+
+        @keyframes steamRise {
+            0% { transform: translateY(10px) translateX(0px) scaleX(0.85); opacity: 0; }
+            25% { opacity: 0.58; }
+            65% { transform: translateY(-10px) translateX(2.5px) scaleX(1.08); opacity: 0.38; }
+            100% { transform: translateY(-24px) translateX(-2px) scaleX(1.25); opacity: 0; }
+        }
+        .steam-wisp { animation: steamRise 3.1s ease-in-out infinite; }
+
+        @keyframes hatBob {
+            0%, 100% { transform: rotate(12deg) translateY(0px); }
+            50% { transform: rotate(15deg) translateY(-1.5px); }
+        }
+        .santa-hat-bob { animation: hatBob 3.2s ease-in-out infinite; transform-origin: bottom center; }
 
         /* --- GERÇEKÇİ JETON (ARCADE COIN) CSS --- */
         .coin-base {
-            box-shadow: 
+            box-shadow:
                 inset 0 0 0 1px rgba(255,255,255,0.4),
                 inset 0 0 0 3px rgba(0,0,0,0.3),
                 inset 0 4px 6px rgba(255,255,255,0.7),
@@ -59,12 +110,11 @@
             border-radius: 50%;
             position: relative;
         }
-        
         .coin-inner {
             position: absolute;
             inset: 6px;
             border-radius: 50%;
-            box-shadow: 
+            box-shadow:
                 inset 0 2px 5px rgba(0,0,0,0.5),
                 0 2px 3px rgba(255,255,255,0.6);
             border: 2px dashed rgba(0,0,0,0.2);
@@ -73,12 +123,10 @@
             justify-content: center;
             background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(0,0,0,0.15) 100%);
         }
-
         .coin-bronze { background: conic-gradient(from 20deg, #8B4513, #D2691E, #F4A460, #D2691E, #8B4513, #D2691E, #F4A460, #D2691E, #8B4513); }
         .coin-silver { background: conic-gradient(from 20deg, #71717A, #A1A1AA, #E4E4E7, #A1A1AA, #71717A, #A1A1AA, #E4E4E7, #A1A1AA, #71717A); }
         .coin-rose   { background: conic-gradient(from 20deg, #9D174D, #DB2777, #FBCFE8, #DB2777, #9D174D, #DB2777, #FBCFE8, #DB2777, #9D174D); }
         .coin-gold   { background: conic-gradient(from 20deg, #B45309, #EAB308, #FEF08A, #EAB308, #B45309, #EAB308, #FEF08A, #EAB308, #B45309); }
-        
         .coin-engraving {
             filter: drop-shadow(1px 1px 0px rgba(255,255,255,0.5)) drop-shadow(-1px -1px 0px rgba(0,0,0,0.5));
             color: rgba(0,0,0,0.65);
@@ -92,7 +140,7 @@
         const { useState, useEffect, useRef, useMemo } = React;
         const { motion, AnimatePresence } = window.Motion;
 
-        // --- WEB AUDIO API SOUND ENGINE ---
+        // --- WEB AUDIO API SOUND ENGINE (YILBAŞI ÇAN MELODİSİ DAHİL) ---
         const SoundEngine = {
             ctx: null,
             init() {
@@ -103,50 +151,423 @@
                     this.ctx.resume();
                 }
             },
-            playTone(freq, type, duration, vol=0.1) {
+            playTone(freq, type, duration, vol = 0.1) {
                 if (!this.ctx) return;
                 const osc = this.ctx.createOscillator();
                 const gain = this.ctx.createGain();
                 osc.type = type;
                 osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
-                
                 gain.gain.setValueAtTime(vol, this.ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + duration);
-                
+                gain.gain.exponentialRampToValueAtTime(0.008, this.ctx.currentTime + duration);
                 osc.connect(gain);
                 gain.connect(this.ctx.destination);
                 osc.start();
                 osc.stop(this.ctx.currentTime + duration);
             },
-            playClick() { 
-                this.init(); 
-                this.playTone(600, 'sine', 0.1, 0.05); 
+            playClick() { this.init(); this.playTone(640, 'sine', 0.09, 0.045); },
+            playCoin() {
+                this.init();
+                this.playTone(1046, 'sine', 0.1, 0.09);
+                setTimeout(() => this.playTone(1568, 'triangle', 0.22, 0.09), 90);
             },
-            playCoin() { 
-                this.init(); 
-                this.playTone(987, 'sine', 0.1, 0.1); 
-                setTimeout(() => this.playTone(1318, 'sine', 0.2, 0.1), 100); 
+            playLever() {
+                this.init();
+                this.playTone(150, 'sawtooth', 0.1, 0.18);
+                setTimeout(() => this.playTone(100, 'square', 0.2, 0.16), 100);
             },
-            playLever() { 
-                this.init(); 
-                this.playTone(150, 'sawtooth', 0.1, 0.2); 
-                setTimeout(() => this.playTone(100, 'square', 0.2, 0.2), 100); 
-            },
-            playTick() { 
-                this.init(); 
-                this.playTone(800, 'triangle', 0.05, 0.02); 
-            },
-            playWin() { 
-                this.init(); 
-                [523, 659, 783, 1046].forEach((f, i) => {
-                    setTimeout(() => this.playTone(f, 'sine', 0.3, 0.15), i * 150);
-                }); 
+            playTick() { this.init(); this.playTone(880, 'triangle', 0.045, 0.02); },
+            playWin() {
+                this.init();
+                const notes = [
+                    { f: 659.25, t: 0, d: 0.18 },
+                    { f: 659.25, t: 160, d: 0.18 },
+                    { f: 659.25, t: 320, d: 0.32 },
+                    { f: 783.99, t: 540, d: 0.22 },
+                    { f: 523.25, t: 720, d: 0.22 },
+                    { f: 587.33, t: 900, d: 0.18 },
+                    { f: 659.25, t: 1060, d: 0.45 },
+                    { f: 1318.5, t: 1060, d: 0.5 }
+                ];
+                notes.forEach(n => {
+                    setTimeout(() => this.playTone(n.f, 'triangle', n.d, 0.12), n.t);
+                });
             }
         };
 
+        // --- HAFİF CANVAS KAR YAĞIŞI + DOKUNUNCA ALTIN KIVILCIM / KAR PARILTISI ---
+        const SnowCanvas = () => {
+            const canvasRef = useRef(null);
+            useEffect(() => {
+                const canvas = canvasRef.current;
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                let rafId;
+                let w = window.innerWidth;
+                let h = window.innerHeight;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                const resize = () => {
+                    w = window.innerWidth;
+                    h = window.innerHeight;
+                    canvas.width = w * dpr;
+                    canvas.height = h * dpr;
+                    canvas.style.width = w + 'px';
+                    canvas.style.height = h + 'px';
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                };
+                resize();
+                window.addEventListener('resize', resize);
+
+                const count = w < 640 ? 40 : 65;
+                const flakes = Array.from({ length: count }, () => ({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2.4 + 0.8,
+                    speedY: Math.random() * 0.75 + 0.35,
+                    drift: Math.random() * Math.PI * 2,
+                    driftSpeed: Math.random() * 0.015 + 0.005,
+                    opacity: Math.random() * 0.55 + 0.25,
+                    isGold: Math.random() < 0.18
+                }));
+
+                const sparks = [];
+                const spawnSparks = (clientX, clientY) => {
+                    const n = 8;
+                    for (let i = 0; i < n; i++) {
+                        const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.45;
+                        const speed = Math.random() * 2.1 + 0.9;
+                        sparks.push({
+                            x: clientX,
+                            y: clientY,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed - 0.6,
+                            size: Math.random() * 3.2 + 2.2,
+                            life: 1,
+                            decay: Math.random() * 0.02 + 0.022,
+                            rot: Math.random() * Math.PI,
+                            vrot: (Math.random() - 0.5) * 0.12,
+                            isGold: i % 3 !== 0
+                        });
+                    }
+                    if (sparks.length > 80) sparks.splice(0, sparks.length - 80);
+                };
+
+                const onPointerDown = (e) => {
+                    spawnSparks(e.clientX, e.clientY);
+                };
+                window.addEventListener('pointerdown', onPointerDown, { passive: true });
+
+                const drawFourPointStar = (cx, cy, size, rot, color) => {
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate(rot);
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    for (let i = 0; i < 4; i++) {
+                        const a = (i * Math.PI) / 2;
+                        const aMid = a + Math.PI / 4;
+                        if (i === 0) ctx.moveTo(Math.cos(a) * size, Math.sin(a) * size);
+                        else ctx.lineTo(Math.cos(a) * size, Math.sin(a) * size);
+                        ctx.lineTo(Math.cos(aMid) * (size * 0.28), Math.sin(aMid) * (size * 0.28));
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                };
+
+                const draw = () => {
+                    ctx.clearRect(0, 0, w, h);
+                    for (let i = 0; i < flakes.length; i++) {
+                        const f = flakes[i];
+                        f.y += f.speedY;
+                        f.drift += f.driftSpeed;
+                        f.x += Math.sin(f.drift) * 0.45;
+                        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+                        if (f.x > w + 6) f.x = -6;
+                        if (f.x < -6) f.x = w + 6;
+
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        ctx.fillStyle = f.isGold
+                            ? `rgba(243, 213, 120, ${f.opacity * 0.85})`
+                            : `rgba(255, 252, 245, ${f.opacity})`;
+                        ctx.fill();
+                    }
+
+                    for (let i = sparks.length - 1; i >= 0; i--) {
+                        const s = sparks[i];
+                        s.x += s.vx;
+                        s.y += s.vy;
+                        s.vy += 0.045;
+                        s.vx *= 0.98;
+                        s.rot += s.vrot;
+                        s.life -= s.decay;
+                        if (s.life <= 0) {
+                            sparks.splice(i, 1);
+                            continue;
+                        }
+                        const col = s.isGold
+                            ? `rgba(245, 216, 122, ${s.life})`
+                            : `rgba(255, 255, 255, ${s.life * 0.95})`;
+                        drawFourPointStar(s.x, s.y, s.size * (0.5 + s.life * 0.6), s.rot, col);
+                    }
+
+                    rafId = requestAnimationFrame(draw);
+                };
+                draw();
+                return () => {
+                    cancelAnimationFrame(rafId);
+                    window.removeEventListener('resize', resize);
+                    window.removeEventListener('pointerdown', onPointerDown);
+                };
+            }, []);
+
+            return <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-[60]" />;
+        };
+
+        // --- ÜST ÇAM DALI, ALTIN SÜSLER & PERİ IŞIKLARI ÇERÇEVESİ (MOBİL + MASAÜSTÜ UYUMLU) ---
+        const FairyLights = () => {
+            const bulbs = [
+                { x: 35, y: 20, c: '#FFE082', cls: 'bulb-a' },
+                { x: 110, y: 29, c: '#F87171', cls: 'bulb-b' },
+                { x: 185, y: 21, c: '#FFFBEB', cls: 'bulb-a' },
+                { x: 265, y: 15, c: '#FDE68A', cls: 'bulb-b' },
+                { x: 345, y: 26, c: '#FFE082', cls: 'bulb-a' },
+                { x: 420, y: 28, c: '#FFFBEB', cls: 'bulb-b' },
+                { x: 485, y: 17, c: '#F87171', cls: 'bulb-a' },
+                { x: 560, y: 23, c: '#FDE68A', cls: 'bulb-b' },
+                { x: 635, y: 29, c: '#FFE082', cls: 'bulb-a' },
+                { x: 710, y: 20, c: '#FFFBEB', cls: 'bulb-b' },
+                { x: 785, y: 15, c: '#F87171', cls: 'bulb-a' },
+                { x: 860, y: 27, c: '#FDE68A', cls: 'bulb-b' },
+                { x: 925, y: 20, c: '#FFE082', cls: 'bulb-a' }
+            ];
+            const sprigs = [
+                { x: 38, rot: 12, scale: 1.0 },
+                { x: 125, rot: 20, scale: 0.88 },
+                { x: 215, rot: -10, scale: 0.84 },
+                { x: 315, rot: 15, scale: 0.8 },
+                { x: 425, rot: -14, scale: 0.78 },
+                { x: 535, rot: 14, scale: 0.78 },
+                { x: 645, rot: -15, scale: 0.8 },
+                { x: 745, rot: 10, scale: 0.84 },
+                { x: 840, rot: -20, scale: 0.88 },
+                { x: 922, rot: -12, scale: 1.0 }
+            ];
+            return (
+                <div className="absolute top-0 inset-x-0 z-20 pointer-events-none overflow-hidden h-28">
+                    <svg viewBox="0 0 960 72" preserveAspectRatio="xMidYMin slice" className="w-full h-[68px] sm:h-[76px]">
+                        <g opacity="0.68">
+                            {sprigs.map((s, idx) => (
+                                <g key={idx} transform={`translate(${s.x}, 0) rotate(${s.rot}) scale(${s.scale})`}>
+                                    <path d="M 0,-4 Q 2,14 0,32" stroke="#1E563F" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+                                    <path d="M 0,4 L -18,12 M 0,6 L 18,14 M 0,12 L -22,22 M 0,13 L 22,23 M 0,19 L -18,29 M 0,20 L 18,30 M 0,25 L -11,34 M 0,25 L 11,34" stroke="#236449" strokeWidth="2" strokeLinecap="round" />
+                                    <path d="M 0,8 L -14,16 M 0,15 L 15,24 M 0,22 L -13,30" stroke="#348462" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
+                                    {idx % 2 === 0 && (
+                                        <g>
+                                            <circle cx="-6" cy="17" r="2.2" fill="#C83242" />
+                                            <circle cx="-1" cy="20" r="1.9" fill="#E04858" />
+                                            <circle cx="5" cy="14" r="1.6" fill="#E5C158" opacity="0.9" />
+                                        </g>
+                                    )}
+                                </g>
+                            ))}
+                        </g>
+                        <path
+                            d="M 0,10 Q 120,38 240,14 Q 360,38 480,15 Q 600,40 720,15 Q 840,38 960,12"
+                            fill="none"
+                            stroke="rgba(229, 193, 88, 0.5)"
+                            strokeWidth="1.5"
+                        />
+                        {bulbs.map((b, i) => (
+                            <g key={i} className={b.cls} style={{ color: b.c, animationDelay: `${(i % 4) * 0.45}s` }}>
+                                <rect x={b.x - 1.5} y={b.y - 4} width="3" height="4" rx="1" fill="#9A7B2C" />
+                                <circle cx={b.x} cy={b.y + 3} r="9" fill={b.c} opacity="0.24" />
+                                <ellipse cx={b.x} cy={b.y + 3} rx="3.4" ry="4.8" fill={b.c} />
+                            </g>
+                        ))}
+                    </svg>
+
+                    <svg viewBox="0 0 84 96" className="absolute top-0 left-2 sm:left-8 w-16 sm:w-20 h-20 sm:h-24 overflow-visible">
+                        <defs>
+                            <radialGradient id="pineGoldOrnL" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stopColor="#FFF8DC" />
+                                <stop offset="45%" stopColor="#E5C158" />
+                                <stop offset="100%" stopColor="#8C6616" />
+                            </radialGradient>
+                        </defs>
+                        <g className="ornament-sway">
+                            <line x1="22" y1="8" x2="22" y2="50" stroke="rgba(229,193,88,0.75)" strokeWidth="1.2" />
+                            <rect x="18.5" y="48" width="7" height="4" rx="1" fill="#E5C158" />
+                            <circle cx="22" cy="62" r="10" fill="url(#pineGoldOrnL)" />
+                            <path d="M 17,59 Q 22,55 27,59" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" fill="none" />
+                        </g>
+                        <g className="ornament-sway" style={{ animationDelay: '-1.6s' }}>
+                            <line x1="56" y1="14" x2="56" y2="36" stroke="rgba(229,193,88,0.65)" strokeWidth="1" />
+                            <path d="M 56,34 L 58.2,40.2 L 64.5,40.8 L 59.6,44.8 L 61.2,51 L 56,47.6 L 50.8,51 L 52.4,44.8 L 47.5,40.8 L 53.8,40.2 Z" fill="#E5C158" opacity="0.95" />
+                        </g>
+                    </svg>
+
+                    <svg viewBox="0 0 84 96" className="absolute top-0 right-2 sm:right-8 w-16 sm:w-20 h-20 sm:h-24 overflow-visible">
+                        <defs>
+                            <radialGradient id="pineGoldOrnR" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stopColor="#FFF8DC" />
+                                <stop offset="45%" stopColor="#E5C158" />
+                                <stop offset="100%" stopColor="#8C6616" />
+                            </radialGradient>
+                            <radialGradient id="pineRedOrnR" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stopColor="#FCA5A5" />
+                                <stop offset="42%" stopColor="#B91C1C" />
+                                <stop offset="100%" stopColor="#5C0B12" />
+                            </radialGradient>
+                        </defs>
+                        <g className="ornament-sway" style={{ animationDelay: '-2.4s' }}>
+                            <line x1="62" y1="8" x2="62" y2="50" stroke="rgba(229,193,88,0.75)" strokeWidth="1.2" />
+                            <rect x="58.5" y="48" width="7" height="4" rx="1" fill="#E5C158" />
+                            <circle cx="62" cy="62" r="10" fill="url(#pineGoldOrnR)" />
+                            <path d="M 57,59 Q 62,55 67,59" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" fill="none" />
+                        </g>
+                        <g className="ornament-sway" style={{ animationDelay: '-0.9s' }}>
+                            <line x1="28" y1="14" x2="28" y2="38" stroke="rgba(229,193,88,0.65)" strokeWidth="1" />
+                            <rect x="25.5" y="36.5" width="5" height="3" rx="0.8" fill="#E5C158" />
+                            <circle cx="28" cy="47" r="7.5" fill="url(#pineRedOrnR)" />
+                        </g>
+                    </svg>
+                </div>
+            );
+        };
+
+        // --- SEÇİLİ SEKME NOEL BABA ŞAPKASI SVG ---
+        const SantaHat = () => (
+            <svg viewBox="0 0 40 34" className="w-7 h-6 santa-hat-bob drop-shadow-[0_3px_5px_rgba(0,0,0,0.45)]" aria-hidden="true">
+                <defs>
+                    <linearGradient id="santaRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#EF4444" />
+                        <stop offset="55%" stopColor="#DC2626" />
+                        <stop offset="100%" stopColor="#991B1B" />
+                    </linearGradient>
+                    <linearGradient id="santaFur" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#FFFFFF" />
+                        <stop offset="100%" stopColor="#E5E7EB" />
+                    </linearGradient>
+                </defs>
+                <path
+                    d="M 5,24 C 7,10 17,3 28,6 C 32,7 35,11 34,15 C 31,12 27,12 24,15 C 23,18 24,22 25,24 Z"
+                    fill="url(#santaRed)"
+                />
+                <path
+                    d="M 11,17 C 14,10 21,7 28,8"
+                    stroke="rgba(255,255,255,0.38)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    fill="none"
+                />
+                <circle cx="34.5" cy="16" r="4.2" fill="url(#santaFur)" />
+                <rect x="2.5" y="21.5" width="25" height="7.5" rx="3.8" fill="url(#santaFur)" />
+            </svg>
+        );
+
+        // --- SICAK İÇECEKLERDE HAFİF BUHAR EFEKTİ ---
+        const SteamOverlay = ({ large = false }) => (
+            <div className={`absolute inset-x-0 top-0 pointer-events-none z-10 flex justify-center overflow-hidden ${large ? 'h-24 pt-2' : 'h-12'}`}>
+                <svg viewBox="0 0 80 48" className={`${large ? 'w-32 h-20 opacity-75' : 'w-16 h-11 opacity-80'} blur-[0.8px]`}>
+                    <path
+                        d="M 22,44 Q 17,32 23,22 Q 28,12 22,4"
+                        fill="none"
+                        stroke="rgba(255,252,245,0.75)"
+                        strokeWidth={large ? "2.6" : "2.2"}
+                        strokeLinecap="round"
+                        className="steam-wisp"
+                    />
+                    <path
+                        d="M 40,46 Q 45,33 39,22 Q 34,11 40,2"
+                        fill="none"
+                        stroke="rgba(255,252,245,0.85)"
+                        strokeWidth={large ? "3" : "2.4"}
+                        strokeLinecap="round"
+                        className="steam-wisp"
+                        style={{ animationDelay: '0.95s' }}
+                    />
+                    <path
+                        d="M 58,44 Q 53,33 59,23 Q 63,13 57,5"
+                        fill="none"
+                        stroke="rgba(255,252,245,0.7)"
+                        strokeWidth={large ? "2.5" : "2"}
+                        strokeLinecap="round"
+                        className="steam-wisp"
+                        style={{ animationDelay: '1.85s' }}
+                    />
+                </svg>
+            </div>
+        );
+
+        const isHotDrink = (category, item) => {
+            if (!item) return false;
+            const name = (item.name || '').toLowerCase();
+            if (/ice|buz|cold|soğuk|milkshake|soda|su\b|limonata|lime|berry|mango|blues/.test(name)) return false;
+            const cat = (category || '').toLowerCase();
+            if (cat.includes('sıcak') || cat.includes('bitki') || cat.includes('çay')) return true;
+            if (cat.includes('special kahve')) return true;
+            return /salep|sıcak çikolata|belgian|espresso|latte|mocha|cappuccino|americano|filtre|cortado|flat white|türk kahvesi|çay/.test(name);
+        };
+
+        // --- 2027 CANLI GERİ SAYIM (3 Ocak'tan sonra otomatik gizlenir) ---
+        const NewYearCountdown = () => {
+            const getState = () => {
+                const now = Date.now();
+                const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+                const hideAfter = new Date(2027, 0, 3, 0, 0, 0).getTime();
+                if (now >= hideAfter) return { mode: 'hidden' };
+                const diff = target - now;
+                if (diff <= 0) return { mode: 'celebrate' };
+                return {
+                    mode: 'countdown',
+                    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+                    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+                    mins: Math.floor((diff / (1000 * 60)) % 60),
+                    secs: Math.floor((diff / 1000) % 60)
+                };
+            };
+            const [state, setState] = useState(getState);
+            useEffect(() => {
+                const id = setInterval(() => setState(getState()), 1000);
+                return () => clearInterval(id);
+            }, []);
+
+            const pad = (n) => String(n).padStart(2, '0');
+
+            if (state.mode === 'hidden') return null;
+
+            if (state.mode === 'celebrate') {
+                return (
+                    <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-gold text-[11px] font-body uppercase tracking-[0.22em] font-semibold backdrop-blur-md shadow-[0_0_20px_rgba(229,193,88,0.3)]">
+                        <span>✨ Mutlu Yıllar • 2027 ✨</span>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="mt-4 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/30 border border-gold/35 backdrop-blur-md shadow-inner">
+                    <span className="text-[10px] font-body uppercase tracking-[0.22em] text-gold/90 font-semibold">2027'ye</span>
+                    <div className="flex items-center gap-1.5 font-body text-xs text-cream font-semibold tabular-nums">
+                        <span>{pad(state.days)}<span className="text-gold/70 text-[10px] ml-0.5">g</span></span>
+                        <span className="text-gold/40">:</span>
+                        <span>{pad(state.hours)}<span className="text-gold/70 text-[10px] ml-0.5">s</span></span>
+                        <span className="text-gold/40">:</span>
+                        <span>{pad(state.mins)}<span className="text-gold/70 text-[10px] ml-0.5">dk</span></span>
+                        <span className="text-gold/40">:</span>
+                        <span>{pad(state.secs)}<span className="text-gold/70 text-[10px] ml-0.5">sn</span></span>
+                    </div>
+                </div>
+            );
+        };
+
+        const isWinterItem = (item) => {
+            const hay = ((item.name || '') + ' ' + (item.tags || []).join(' ')).toLowerCase();
+            return /salep|kış|yılbaşı|sıcak çikolata|belgian|pumpkin|toffee|tarçın|ginger/.test(hay);
+        };
+
         const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=800";
-        // MenuData is now fetched from data.json.
-        // Jetonlar are now dynamically loaded from menuData._Config.slotConfig
 
         const containerVariants = {
             hidden: { opacity: 0 },
@@ -159,7 +580,7 @@
         };
 
         const handleImageError = (e) => {
-            e.target.onerror = null; 
+            e.target.onerror = null;
             e.target.src = FALLBACK_IMAGE;
         };
 
@@ -168,20 +589,20 @@
             const [isLoading, setIsLoading] = useState(true);
             const [activeTab, setActiveTab] = useState(null);
             const [selectedItem, setSelectedItem] = useState(null);
-            
+
             // Slot Machine States
             const [isSlotModalOpen, setIsSlotModalOpen] = useState(false);
             const [slotState, setSlotState] = useState('need_token');
             const [reels, setReels] = useState([[], [], []]);
             const [winningItem, setWinningItem] = useState(null);
-            
+
             // Drag states
             const [isDraggingToken, setIsDraggingToken] = useState(false);
             const coinSlotRef = useRef(null);
 
             // Daily Suggestion State
             const [isDailyModalOpen, setIsDailyModalOpen] = useState(false);
-            
+
             const scrollRef = useRef(null);
 
             useEffect(() => {
@@ -222,7 +643,6 @@
 
                 let drink = null;
                 let food = null;
-                
                 Object.values(menuData).forEach(catItems => {
                     if (Array.isArray(catItems)) {
                         catItems.forEach(item => {
@@ -231,25 +651,22 @@
                         });
                     }
                 });
-                
                 if (!drink || !food) return null;
 
                 const parsePrice = (priceStr) => parseInt(priceStr.replace(/\D/g, '')) || 0;
                 const totalPrice = parsePrice(drink.price) + parsePrice(food.price);
-                const comboPrice = Math.max(0, totalPrice - (config.discountAmount || 0)); 
-                
+                const comboPrice = Math.max(0, totalPrice - (config.discountAmount || 0));
                 return { drink, food, totalPrice, comboPrice, discountAmount: config.discountAmount || 0 };
             }, [menuData]);
 
             const SLOT_ITEM_HEIGHT = 150;
-            const TARGET_INDEX = 40; 
+            const TARGET_INDEX = 40;
 
             const openSlotModal = () => {
                 SoundEngine.playClick();
                 setSlotState('need_token');
-                
-                const dummyReels = Array.from({length: 3}, () => 
-                    Array.from({length: 5}, () => allItems[Math.floor(Math.random() * allItems.length)])
+                const dummyReels = Array.from({ length: 3 }, () =>
+                    Array.from({ length: 5 }, () => allItems[Math.floor(Math.random() * allItems.length)])
                 );
                 setReels(dummyReels);
                 setIsSlotModalOpen(true);
@@ -258,11 +675,9 @@
             const handleTokenDrop = (e, info, catId) => {
                 setIsDraggingToken(false);
                 if (!coinSlotRef.current) return;
-
                 const slotRect = coinSlotRef.current.getBoundingClientRect();
                 const { x, y } = info.point;
-                const padding = 60; 
-
+                const padding = 60;
                 if (
                     x >= slotRect.left - padding &&
                     x <= slotRect.right + padding &&
@@ -274,11 +689,9 @@
             };
 
             const insertToken = (catId) => {
-                SoundEngine.playCoin(); // Jeton sesi
-
+                SoundEngine.playCoin();
                 const tokenConfig = Jetonlar.find(j => j.id === catId);
                 let itemsList = [];
-                
                 if (tokenConfig && tokenConfig.targetCategories && tokenConfig.targetCategories.length > 0) {
                     tokenConfig.targetCategories.forEach(cat => {
                         if (menuData[cat]) {
@@ -288,40 +701,29 @@
                 } else {
                     itemsList = allItems;
                 }
-                
-                if (itemsList.length === 0) itemsList = allItems; 
+                if (itemsList.length === 0) itemsList = allItems;
 
                 const winner = itemsList[Math.floor(Math.random() * itemsList.length)];
                 setWinningItem(winner);
 
-                const newReels = Array.from({length: 3}, () => 
-                    Array.from({length: 50}, () => itemsList[Math.floor(Math.random() * itemsList.length)])
+                const newReels = Array.from({ length: 3 }, () =>
+                    Array.from({ length: 50 }, () => itemsList[Math.floor(Math.random() * itemsList.length)])
                 );
-
-                newReels.forEach(strip => {
-                    strip[TARGET_INDEX] = winner;
-                });
-
+                newReels.forEach(strip => { strip[TARGET_INDEX] = winner; });
                 setReels(newReels);
-                setSlotState('idle'); 
+                setSlotState('idle');
             };
 
             const handleSpin = () => {
                 if (slotState !== 'idle') return;
                 setSlotState('spinning');
-                
-                SoundEngine.playLever(); // Kol Çekme Sesi
-
-                // Tıkırtı efekti (Makaralar dönerken)
-                const tickInterval = setInterval(() => {
-                    SoundEngine.playTick();
-                }, 100);
+                SoundEngine.playLever();
+                const tickInterval = setInterval(() => SoundEngine.playTick(), 100);
 
                 setTimeout(() => {
                     clearInterval(tickInterval);
                     setSlotState('done');
-                    SoundEngine.playWin(); // Kazanma sesi
-
+                    SoundEngine.playWin();
                     setTimeout(() => {
                         setIsSlotModalOpen(false);
                         setTimeout(() => {
@@ -329,16 +731,16 @@
                             setSelectedItem(winningItem);
                         }, 300);
                     }, 2500);
-                }, 5000); 
+                }, 5000);
             };
 
-            useEffect(() => { 
+            useEffect(() => {
                 lucide.createIcons();
             }, [activeTab, selectedItem, isSlotModalOpen, isDailyModalOpen, slotState, isDraggingToken]);
 
             useEffect(() => {
                 const activeEl = document.getElementById("tab-" + activeTab);
-                if(activeEl && scrollRef.current) {
+                if (activeEl && scrollRef.current) {
                     const scrollContainer = scrollRef.current;
                     const scrollPosition = activeEl.offsetLeft - (scrollContainer.offsetWidth / 2) + (activeEl.offsetWidth / 2);
                     scrollContainer.scrollTo({ left: scrollPosition, behavior: 'smooth' });
@@ -348,77 +750,102 @@
             if (isLoading) {
                 return (
                     <div className="min-h-screen bg-primary flex flex-col items-center justify-center">
-                        <div className="w-16 h-16 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
-                        <p className="mt-4 text-white font-heading italic text-xl">Menü Yükleniyor...</p>
+                        <div className="w-16 h-16 border-4 border-gold border-t-transparent rounded-full animate-spin"></div>
+                        <p className="mt-4 text-gold font-heading italic text-xl">Menü Yükleniyor...</p>
                     </div>
                 );
             }
             if (!menuData) return <div className="min-h-screen bg-primary flex items-center justify-center text-white p-8 text-center">Menü yüklenirken bir hata oluştu.</div>;
 
             return (
-                <div className="relative min-h-screen pb-20 selection:bg-white/30 overflow-x-hidden">
-                    <motion.div 
-                        animate={{ 
-                            scale: (selectedItem || isSlotModalOpen || isDailyModalOpen) ? 0.96 : 1, 
-                            filter: (selectedItem || isSlotModalOpen || isDailyModalOpen) ? "brightness(0.6)" : "brightness(1)", 
-                            y: (selectedItem || isSlotModalOpen || isDailyModalOpen) ? -10 : 0 
+                <div className="relative min-h-screen pb-20 selection:bg-gold/30 overflow-x-hidden">
+                    <SnowCanvas />
+
+                    <motion.div
+                        animate={{
+                            scale: (selectedItem || isSlotModalOpen || isDailyModalOpen) ? 0.96 : 1,
+                            filter: (selectedItem || isSlotModalOpen || isDailyModalOpen) ? "brightness(0.55)" : "brightness(1)",
+                            y: (selectedItem || isSlotModalOpen || isDailyModalOpen) ? -10 : 0
                         }}
                         transition={{ type: "spring", damping: 25, stiffness: 120 }}
                         className="relative z-10 origin-top min-h-screen"
                     >
                         {/* HERO HEADER */}
-                        <header className="relative h-[48vh] sm:h-[45vh] flex flex-col items-center justify-center px-6 overflow-hidden">
-                            <motion.div initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 2 }} className="absolute inset-0 z-0">
-                                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1200" onError={handleImageError} className="w-full h-full object-cover opacity-30 mix-blend-overlay" alt="hero" />
-                                <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary pointer-events-none"></div>
+                        <header className="relative min-h-[50vh] sm:min-h-[47vh] flex flex-col items-center justify-center px-6 pt-20 sm:pt-16 pb-8 overflow-hidden">
+                            <FairyLights />
+
+                            <motion.div initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 2 }} className="absolute inset-0 z-0">
+                                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1200" onError={handleImageError} className="w-full h-full object-cover opacity-20 mix-blend-luminosity" alt="hero" />
+                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(229,193,88,0.16),transparent_62%)] pointer-events-none"></div>
+                                <div className="absolute inset-0 bg-gradient-to-b from-[#071912]/80 via-[#0E2A1F]/70 to-[#113024] pointer-events-none"></div>
                             </motion.div>
 
-                            <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2, duration: 1 }} className="relative z-10 text-center flex flex-col items-center mt-4">
-                                <h1 className="font-heading text-6xl md:text-8xl italic font-semibold tracking-tighter text-white mb-2 drop-shadow-md">Fika Coffee</h1>
+                            <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2, duration: 0.9 }} className="relative z-10 text-center flex flex-col items-center mt-4">
+                                <h1 className="font-heading text-6xl md:text-8xl italic font-semibold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-[#FFFDF7] via-[#F7E7B4] to-[#D4AF37] mb-2 drop-shadow-[0_4px_24px_rgba(229,193,88,0.25)]">
+                                    Fika Coffee
+                                </h1>
+
                                 <div className="flex items-center justify-center gap-3">
-                                    <div className="h-[1px] w-8 bg-white/50"></div>
-                                    <span className="font-body text-[10px] tracking-[0.5em] text-white uppercase font-bold drop-shadow-sm">Ferah & Taze</span>
-                                    <div className="h-[1px] w-8 bg-white/50"></div>
+                                    <div className="h-[1px] w-10 bg-gradient-to-r from-transparent to-gold/70"></div>
+                                    <span className="font-body text-[10px] tracking-[0.5em] text-cream/90 uppercase font-bold">Ferah & Taze</span>
+                                    <div className="h-[1px] w-10 bg-gradient-to-l from-transparent to-gold/70"></div>
                                 </div>
 
-                                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 w-full max-w-sm sm:max-w-none px-4">
+                                <NewYearCountdown />
+
+                                <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-7 w-full max-w-sm sm:max-w-none px-4">
                                     {dailySuggestion && (
                                         <motion.button
-                                            initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3, duration: 1 }}
+                                            initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3, duration: 0.8 }}
                                             onClick={() => { SoundEngine.playClick(); setIsDailyModalOpen(true); }}
-                                            className="w-full sm:w-auto relative px-6 py-3 rounded-full flex items-center justify-center gap-3 bg-gradient-to-r from-yellow-500/30 to-orange-400/30 backdrop-blur-md border border-yellow-300 hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(250,204,21,0.4)] group overflow-hidden"
+                                            className="w-full sm:w-auto relative px-6 py-3 rounded-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#C59B27]/85 via-[#E5C158]/90 to-[#C59B27]/85 text-[#0B2118] border border-[#FFF2B2]/70 hover:scale-105 transition-all duration-300 shadow-[0_0_24px_rgba(229,193,88,0.38)] group overflow-hidden"
                                         >
-                                            <div className="absolute inset-0 btn-shine opacity-50 pointer-events-none"></div>
-                                            <i data-lucide="sparkles" className="text-yellow-300 w-5 h-5 fill-yellow-300/30 animate-pulse relative z-10"></i>
-                                            <span className="font-body text-xs sm:text-sm uppercase tracking-[0.15em] text-white font-extrabold relative z-10 drop-shadow-md">Günün İkilisi</span>
+                                            <div className="absolute inset-0 btn-shine opacity-60 pointer-events-none"></div>
+                                            <i data-lucide="sparkles" className="w-4 h-4 relative z-10"></i>
+                                            <span className="font-body text-xs sm:text-sm uppercase tracking-[0.15em] font-bold relative z-10">Günün İkilisi</span>
                                         </motion.button>
                                     )}
 
                                     <motion.button
-                                        initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4, duration: 1 }}
+                                        initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.4, duration: 0.8 }}
                                         onClick={openSlotModal}
-                                        className="w-full sm:w-auto px-6 py-3 border border-white/40 rounded-full flex items-center justify-center gap-3 bg-white/10 backdrop-blur-md hover:bg-white hover:text-primary transition-all duration-300 group shadow-sm hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] text-white"
+                                        className="w-full sm:w-auto px-6 py-3 border border-gold/45 rounded-full flex items-center justify-center gap-2.5 bg-white/10 backdrop-blur-md hover:bg-gold hover:text-[#0B2118] transition-all duration-300 group shadow-sm hover:shadow-[0_0_22px_rgba(229,193,88,0.4)] text-cream"
                                     >
                                         <span className="font-body text-xs sm:text-sm uppercase tracking-[0.15em] font-bold">Ne İçsem?</span>
-                                        <i data-lucide="dices" className="w-5 h-5 transition-colors"></i>
+                                        <i data-lucide="dices" className="w-5 h-5 text-gold group-hover:text-[#0B2118] transition-colors"></i>
                                     </motion.button>
                                 </div>
                             </motion.div>
                         </header>
 
                         {/* NAV TABS */}
-                        <div className="sticky top-0 z-30 px-4 py-4 bg-primary/95 backdrop-blur-xl border-b border-white/10 shadow-sm">
-                            <div ref={scrollRef} className="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory">
+                        <div className="sticky top-0 z-30 px-2 sm:px-3 pt-0.5 pb-2.5 bg-[#0B2118]/90 backdrop-blur-xl border-y border-gold/20 shadow-lg">
+                            <div ref={scrollRef} className="flex gap-2.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pt-5 pb-1 px-3">
                                 {categories.map(cat => (
-                                    <button 
-                                        key={cat} id={"tab-" + cat} 
-                                        onClick={() => { SoundEngine.playClick(); setActiveTab(cat); }} 
+                                    <button
+                                        key={cat} id={"tab-" + cat}
+                                        onClick={() => { SoundEngine.playClick(); setActiveTab(cat); }}
                                         className="relative px-5 py-2.5 shrink-0 snap-center rounded-full transition-all duration-300"
                                     >
-                                        <span className={`relative z-10 font-body text-[11px] uppercase tracking-widest font-semibold transition-colors duration-300 ${activeTab === cat ? 'text-primary' : 'text-white/80 hover:text-white'}`}>
+                                        <span className={`relative z-10 font-body text-[11px] uppercase tracking-widest font-semibold transition-colors duration-300 ${activeTab === cat ? 'text-[#0A1E16]' : 'text-cream/80 hover:text-gold'}`}>
                                             {cat}
                                         </span>
-                                        {activeTab === cat && <motion.div layoutId="activeTab" className="absolute inset-0 bg-white rounded-full shadow-md" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />}
+                                        {activeTab === cat && (
+                                            <>
+                                                <motion.div
+                                                    layoutId="activeTab"
+                                                    className="absolute inset-0 bg-gradient-to-r from-[#FFFDF7] to-[#F3DF9E] rounded-full shadow-[0_0_16px_rgba(229,193,88,0.35)]"
+                                                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                                                />
+                                                <motion.div
+                                                    layoutId="santaHat"
+                                                    className="absolute -top-3.5 -right-2 z-20 pointer-events-none"
+                                                    transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                                                >
+                                                    <SantaHat />
+                                                </motion.div>
+                                            </>
+                                        )}
                                     </button>
                                 ))}
                             </div>
@@ -426,20 +853,38 @@
 
                         {/* MENU GRID */}
                         <motion.main key={activeTab} variants={containerVariants} initial="hidden" animate="visible" className="container mx-auto max-w-2xl px-4 py-8">
-                            {(menuData[activeTab] || []).filter(item => item.isActive !== false).map((item, idx) => (
-                                <motion.div key={item.name} variants={itemVariants} whileTap={{ scale: 0.96 }} onClick={() => { SoundEngine.playClick(); setSelectedItem(item); }} className="item-card group flex items-center p-3 mb-4 rounded-3xl cursor-pointer hover:border-white/50 transition-all duration-300 shadow-sm hover:shadow-md">
-                                    <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden shadow-lg shrink-0 bg-white/20 relative">
-                                        <img src={item.img} onError={handleImageError} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" alt={item.name} />
-                                    </div>
-                                    <div className="ml-4 flex-1 pr-2">
-                                        <div className="flex justify-between items-start mb-1">
-                                            <h3 className="font-heading text-xl md:text-2xl italic font-semibold text-white tracking-wide leading-tight drop-shadow-sm">{item.name}</h3>
-                                            <span className="font-body font-bold text-white text-lg drop-shadow-sm">{item.price}</span>
+                            {(menuData[activeTab] || []).filter(item => item.isActive !== false).map((item) => {
+                                const winter = isWinterItem(item);
+                                const hot = isHotDrink(activeTab, item);
+                                return (
+                                    <motion.div
+                                        key={item.name}
+                                        variants={itemVariants}
+                                        whileTap={{ scale: 0.97 }}
+                                        onClick={() => { SoundEngine.playClick(); setSelectedItem({ ...item, _cat: activeTab }); }}
+                                        className="item-card group flex items-center p-3 mb-4 rounded-3xl transition-all duration-300"
+                                    >
+                                        <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden shadow-lg shrink-0 bg-white/10 relative ring-1 ring-gold/30 group-hover:ring-gold/70 transition-all">
+                                            <img src={item.img} onError={handleImageError} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" alt={item.name} />
+                                            {hot && <SteamOverlay />}
                                         </div>
-                                        <p className="font-body text-[11px] md:text-xs text-white/90 font-light line-clamp-2 leading-relaxed italic pr-4">{item.desc}</p>
-                                    </div>
-                                </motion.div>
-                            ))}
+                                        <div className="ml-3.5 sm:ml-4 flex-1 min-w-0 pr-1 sm:pr-2">
+                                            <div className="flex justify-between items-start gap-2 mb-1">
+                                                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                                                    <h3 className="font-heading text-xl md:text-2xl italic font-semibold text-cream tracking-wide leading-tight drop-shadow-sm">{item.name}</h3>
+                                                    {winter && (
+                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[9px] font-body uppercase tracking-wider font-bold shrink-0">
+                                                            ❄️ Kış
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <span className="font-body font-bold text-gold text-base sm:text-lg shrink-0 drop-shadow-sm">{item.price}</span>
+                                            </div>
+                                            <p className="font-body text-[11px] md:text-xs text-cream/80 font-light line-clamp-2 leading-relaxed italic pr-1 sm:pr-4">{item.desc}</p>
+                                        </div>
+                                    </motion.div>
+                                );
+                            })}
                         </motion.main>
                     </motion.div>
 
@@ -447,26 +892,26 @@
                     <AnimatePresence>
                         {isDailyModalOpen && dailySuggestion && (
                             <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => { SoundEngine.playClick(); setIsDailyModalOpen(false); }} className="absolute inset-0 bg-black/60 backdrop-blur-md" />
-                                <motion.div initial={{ scale: 0.9, opacity: 0, rotateX: 10 }} animate={{ scale: 1, opacity: 1, rotateX: 0 }} exit={{ scale: 0.9, opacity: 0, y: 20 }} transition={{ type: "spring", damping: 25, stiffness: 200 }} className="relative w-full max-w-lg bg-cream rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-white/50 flex flex-col max-h-[90vh]">
-                                    <div className="shrink-0 relative bg-gradient-to-br from-[#1A1A1A] to-[#2C1E16] text-white text-center py-6 sm:py-8 px-6 overflow-hidden">
+                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => { SoundEngine.playClick(); setIsDailyModalOpen(false); }} className="absolute inset-0 bg-black/70 backdrop-blur-md" />
+                                <motion.div initial={{ scale: 0.9, opacity: 0, rotateX: 10 }} animate={{ scale: 1, opacity: 1, rotateX: 0 }} exit={{ scale: 0.9, opacity: 0, y: 20 }} transition={{ type: "spring", damping: 25, stiffness: 200 }} className="relative w-full max-w-lg bg-cream rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.6)] border border-gold/40 flex flex-col max-h-[90vh]">
+                                    <div className="shrink-0 relative bg-gradient-to-br from-[#0A2018] via-[#133829] to-[#081912] text-white text-center py-6 sm:py-8 px-6 overflow-hidden">
                                         <div className="absolute top-0 right-0 p-4 z-20 cursor-pointer" onClick={() => { SoundEngine.playClick(); setIsDailyModalOpen(false); }}>
-                                            <i data-lucide="x" className="w-6 h-6 text-white/50 hover:text-white transition-colors"></i>
+                                            <i data-lucide="x" className="w-6 h-6 text-white/60 hover:text-gold transition-colors"></i>
                                         </div>
-                                        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.4),transparent_70%)]"></div>
+                                        <div className="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_50%_50%,rgba(229,193,88,0.45),transparent_70%)]"></div>
                                         <div className="relative z-10 flex flex-col items-center">
-                                            <span className="px-3 py-1 bg-gold/20 border border-gold/40 text-gold text-[9px] uppercase tracking-widest font-bold rounded-full mb-2 sm:mb-3 flex items-center gap-1.5">
+                                            <span className="px-3 py-1 bg-gold/20 border border-gold/45 text-gold text-[9px] uppercase tracking-widest font-bold rounded-full mb-2 sm:mb-3 flex items-center gap-1.5">
                                                 <i data-lucide="crown" className="w-3 h-3"></i> Fika'nın Seçimi
                                             </span>
-                                            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl italic font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-gold to-yellow-400">Günün Kusursuz İkilisi</h2>
-                                            <p className="font-body text-[11px] sm:text-xs text-white/70 mt-1 sm:mt-2 font-light">Sizin için özenle eşleştirdik.</p>
+                                            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl italic font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-[#FFF6D6] via-gold to-[#F2C94C]">Günün Kusursuz İkilisi</h2>
+                                            <p className="font-body text-[11px] sm:text-xs text-white/75 mt-1 sm:mt-2 font-light">Sizin için özenle eşleştirdik.</p>
                                         </div>
                                     </div>
 
                                     <div className="p-6 sm:p-8 bg-cream overflow-y-auto no-scrollbar pb-8">
                                         <div className="flex flex-col sm:flex-row items-center gap-4 relative">
-                                            <div className="flex-1 w-full bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col items-center text-center group hover:shadow-md transition-shadow">
-                                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden mb-3 border-4 border-cream shadow-inner relative">
+                                            <div className="flex-1 w-full bg-white rounded-2xl p-4 shadow-sm border border-gold/25 flex flex-col items-center text-center group hover:shadow-md transition-shadow">
+                                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden mb-3 border-4 border-gold/25 shadow-inner relative">
                                                     <img src={dailySuggestion.drink.img} onError={handleImageError} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="drink" />
                                                 </div>
                                                 <h3 className="font-heading italic text-lg sm:text-xl font-bold text-darkText leading-tight">{dailySuggestion.drink.name}</h3>
@@ -474,12 +919,12 @@
                                                 <span className="mt-2 sm:mt-3 font-body font-bold text-primary">{dailySuggestion.drink.price}</span>
                                             </div>
 
-                                            <div className="shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary relative z-10 -my-4 sm:my-0 sm:-mx-4 shadow-sm border border-white bg-white">
+                                            <div className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary relative z-10 -my-4 sm:my-0 sm:-mx-4 shadow-sm border border-gold/40 bg-white">
                                                 <i data-lucide="plus" className="w-4 h-4 sm:w-5 sm:h-5"></i>
                                             </div>
 
-                                            <div className="flex-1 w-full bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col items-center text-center group hover:shadow-md transition-shadow">
-                                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden mb-3 border-4 border-cream shadow-inner relative">
+                                            <div className="flex-1 w-full bg-white rounded-2xl p-4 shadow-sm border border-gold/25 flex flex-col items-center text-center group hover:shadow-md transition-shadow">
+                                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden mb-3 border-4 border-gold/25 shadow-inner relative">
                                                     <img src={dailySuggestion.food.img} onError={handleImageError} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="food" />
                                                 </div>
                                                 <h3 className="font-heading italic text-lg sm:text-xl font-bold text-darkText leading-tight">{dailySuggestion.food.name}</h3>
@@ -497,12 +942,12 @@
                                                     {dailySuggestion.totalPrice > dailySuggestion.comboPrice && (
                                                         <span className="text-xl font-body text-gray-400 line-through decoration-1">{dailySuggestion.totalPrice}₺</span>
                                                     )}
-                                                    <span className="text-3xl font-heading font-bold text-darkText">{dailySuggestion.comboPrice}₺</span>
+                                                    <span className="text-3xl font-heading font-bold text-primary">{dailySuggestion.comboPrice}₺</span>
                                                 </div>
                                             </div>
 
-                                            <button onClick={() => { SoundEngine.playClick(); setIsDailyModalOpen(false); }} className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-primary to-primaryDark text-white font-bold rounded-xl text-xs sm:text-sm uppercase tracking-[0.2em] shadow-[0_10px_20px_rgba(232,106,51,0.3)] hover:shadow-[0_12px_25px_rgba(232,106,51,0.4)] hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-2">
-                                                <i data-lucide="check-circle-2" className="w-4 h-4"></i> Harika Fikir!
+                                            <button onClick={() => { SoundEngine.playClick(); setIsDailyModalOpen(false); }} className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-[#113024] to-[#1B4937] text-gold font-bold rounded-xl text-xs sm:text-sm uppercase tracking-[0.2em] border border-gold/40 shadow-lg hover:-translate-y-0.5 transition-all active:scale-95 flex items-center justify-center gap-2">
+                                                <i data-lucide="sparkles" className="w-4 h-4"></i> Harika Fikir!
                                             </button>
                                         </div>
                                     </div>
@@ -514,67 +959,64 @@
                     {/* SÜRÜKLENEBİLİR JETONLU SLOT MAKİNESİ */}
                     <AnimatePresence>
                         {isSlotModalOpen && (
-                            <div className="fixed inset-0 z-50 flex items-center justify-center px-4 overflow-hidden">
-                                <motion.div 
+                            <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-8 overflow-y-auto">
+                                <motion.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
-                                    onClick={() => { SoundEngine.playClick(); slotState === 'idle' && setIsSlotModalOpen(false); }}
-                                    className="absolute inset-0 bg-black/70 backdrop-blur-md"
+                                    onClick={() => { SoundEngine.playClick(); (slotState === 'idle' || slotState === 'need_token') && setIsSlotModalOpen(false); }}
+                                    className="absolute inset-0 bg-black/75 backdrop-blur-md"
                                 />
-                                
-                                <motion.div 
+
+                                <motion.div
                                     initial={{ scale: 0.8, opacity: 0, y: 50 }}
                                     animate={{ scale: 1, opacity: 1, y: 0 }}
                                     exit={{ scale: 0.8, opacity: 0, y: 50, transition: { duration: 0.3 } }}
                                     className="relative w-full max-w-[20rem] sm:max-w-[22rem] mx-auto mt-8 sm:mt-0"
                                 >
-                                    {/* --- THE RETRO CABINET --- */}
-                                    <div className="relative z-10 bg-gradient-to-b from-[#FFF5E1] via-[#FDFBF7] to-[#F0E6D2] rounded-[2.5rem] p-4 sm:p-6 shadow-[0_30px_60px_rgba(0,0,0,0.6)] border-[8px] border-white">
-                                        
-                                        <div className="relative -mt-10 sm:-mt-12 mb-6 mx-auto w-[90%] bg-primary rounded-t-[2rem] border-4 border-white py-4 text-center shadow-lg overflow-hidden z-20">
-                                            <div className="absolute inset-0 border-[3px] border-dotted border-white/50 rounded-t-[1.8rem] opacity-70"></div>
-                                            <div className={`absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -translate-x-full ${slotState === 'spinning' ? 'animate-[shimmer_0.5s_infinite]' : ''}`}></div>
-                                            
-                                            <h2 className="relative z-10 font-heading italic text-3xl sm:text-4xl font-bold text-white drop-shadow-md uppercase tracking-wider">
+                                    <div className="relative z-10 bg-gradient-to-b from-[#FFFDF7] via-[#F7F1E1] to-[#E9DFC7] rounded-[2.5rem] p-4 sm:p-6 shadow-[0_30px_60px_rgba(0,0,0,0.7)] border-[8px] border-[#E5C158]/80">
+                                        <div className="relative -mt-10 sm:-mt-12 mb-6 mx-auto w-[92%] bg-gradient-to-r from-[#0E2A1F] via-[#174231] to-[#0E2A1F] rounded-t-[2rem] border-4 border-gold py-4 text-center shadow-lg overflow-hidden z-20">
+                                            <div className="absolute inset-0 border-[3px] border-dotted border-gold/60 rounded-t-[1.8rem] opacity-80"></div>
+                                            <div className={`absolute inset-0 bg-gradient-to-r from-transparent via-gold/30 to-transparent transform -translate-x-full ${slotState === 'spinning' ? 'animate-[shimmer_0.5s_infinite]' : ''}`}></div>
+
+                                            <h2 className="relative z-10 font-heading italic text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FFF6D6] via-gold to-[#FFF6D6] drop-shadow-md uppercase tracking-wider">
                                                 KARARSIZ MISIN?
                                             </h2>
                                             <div className="flex items-center justify-center gap-2 mt-1 relative z-10">
-                                                <span className="w-8 h-[2px] bg-gradient-to-r from-transparent to-white/70"></span>
-                                                <span className="font-body text-[9px] text-white/90 uppercase tracking-[0.4em] font-bold">SENİN İÇİN SEÇELİM</span>
-                                                <span className="w-8 h-[2px] bg-gradient-to-l from-transparent to-white/70"></span>
+                                                <span className="w-7 h-[1.5px] bg-gradient-to-r from-transparent to-gold/80"></span>
+                                                <span className="font-body text-[9px] text-cream/90 uppercase tracking-[0.35em] font-bold">SENİN İÇİN SEÇELİM</span>
+                                                <span className="w-7 h-[1.5px] bg-gradient-to-l from-transparent to-gold/80"></span>
                                             </div>
                                         </div>
 
                                         <div className={`absolute top-[90px] sm:top-[100px] bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 border-[3px] border-dotted rounded-[1.5rem] pointer-events-none transition-all duration-300 z-10 ${
-                                            slotState === 'done' ? 'border-primary animate-pulse' : 
-                                            slotState === 'spinning' ? 'border-primary/60 animate-[spin_10s_linear_infinite]' : 
-                                            slotState === 'need_token' ? 'border-yellow-400/60' : 'border-gray-300'
-                                        }`} style={{ animationDuration: slotState === 'spinning' ? '0.2s' : '0.8s' }}></div>
+                                            slotState === 'done' ? 'border-gold animate-pulse' :
+                                            slotState === 'spinning' ? 'border-[#9B2335]/80 animate-pulse' :
+                                            slotState === 'need_token' ? 'border-gold/70' : 'border-primary/40'
+                                        }`}></div>
 
                                         {/* VIEWPORT & DRAGGABLE TOKENS OVERLAY */}
-                                        <div className="relative z-50 w-full h-[180px] bg-[#F5F0E6] rounded-xl border-4 border-gray-300 shadow-[inset_0_10px_20px_rgba(0,0,0,0.1)] flex p-1.5 sm:p-2 gap-1.5 sm:gap-2">
-                                            
+                                        <div className="relative z-50 w-full h-[180px] bg-[#F5F0E6] rounded-xl border-4 border-[#113024]/30 shadow-[inset_0_10px_20px_rgba(0,0,0,0.12)] flex p-1.5 sm:p-2 gap-1.5 sm:gap-2">
                                             <AnimatePresence>
                                                 {slotState === 'need_token' && (
-                                                    <motion.div 
+                                                    <motion.div
                                                         initial={{ opacity: 0 }}
                                                         animate={{ opacity: 1 }}
                                                         exit={{ opacity: 0, scale: 1.1, filter: "blur(5px)" }}
-                                                        className="absolute inset-0 z-40 bg-black/70 backdrop-blur-md flex flex-col items-center justify-center p-2 rounded-lg border-2 border-yellow-500/30"
+                                                        className="absolute inset-0 z-40 bg-[#081A13]/85 backdrop-blur-md flex flex-col items-center justify-center p-2 rounded-lg border-2 border-gold/40"
                                                     >
-                                                        <motion.span 
-                                                            animate={{ opacity: [1, 0.4, 1] }} 
+                                                        <motion.span
+                                                            animate={{ opacity: [1, 0.45, 1] }}
                                                             transition={{ duration: 1.5, repeat: Infinity }}
-                                                            className="text-yellow-400 font-body font-extrabold text-[10px] sm:text-xs mb-3 sm:mb-4 tracking-[0.2em] uppercase drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] text-center px-4"
+                                                            className="text-gold font-body font-extrabold text-[10px] sm:text-xs mb-3 sm:mb-4 tracking-[0.18em] uppercase drop-shadow-[0_0_10px_rgba(229,193,88,0.7)] text-center px-3"
                                                         >
-                                                            JETONU AŞAĞIDAKİ YUVAYA SÜRÜKLEYİN
+                                                            ❄️ JETONU AŞAĞIDAKİ YUVAYA SÜRÜKLEYİN
                                                         </motion.span>
-                                                        
+
                                                         <div className="flex gap-2 sm:gap-4 px-1">
                                                             {Jetonlar.map(jeton => (
                                                                 <div key={jeton.id} className="flex flex-col items-center gap-1 sm:gap-2">
-                                                                    <motion.div 
+                                                                    <motion.div
                                                                         drag
                                                                         dragConstraints={{ top: 0, bottom: 0, left: 0, right: 0 }}
                                                                         dragElastic={1}
@@ -588,7 +1030,7 @@
                                                                             <i data-lucide={jeton.icon} className="w-4 h-4 sm:w-6 sm:h-6 coin-engraving"></i>
                                                                         </div>
                                                                     </motion.div>
-                                                                    <span className="text-white/80 text-[8px] sm:text-[9px] uppercase tracking-widest font-bold drop-shadow-md bg-black/50 px-2 py-0.5 rounded border border-white/10 pointer-events-none">{jeton.label}</span>
+                                                                    <span className="text-cream/90 text-[8px] sm:text-[9px] uppercase tracking-widest font-bold bg-black/50 px-2 py-0.5 rounded border border-gold/25 pointer-events-none">{jeton.label}</span>
                                                                 </div>
                                                             ))}
                                                         </div>
@@ -598,10 +1040,8 @@
 
                                             <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-black/10 to-transparent z-20 pointer-events-none"></div>
                                             <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/10 to-transparent z-20 pointer-events-none"></div>
-                                            <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/40 to-transparent z-20 pointer-events-none"></div>
-
                                             <div className="absolute top-1/2 left-0 w-full h-[140px] -translate-y-1/2 z-20 pointer-events-none flex items-center justify-center">
-                                                <div className="w-[96%] h-full border-2 border-primary/30 rounded-lg bg-primary/5 shadow-inner"></div>
+                                                <div className="w-[96%] h-full border-2 border-gold/50 rounded-lg bg-gold/5 shadow-inner"></div>
                                             </div>
 
                                             {reels.map((strip, reelIdx) => (
@@ -616,7 +1056,7 @@
                                                             const isTarget = slotState === 'done' && idx === TARGET_INDEX;
                                                             return (
                                                                 <div key={idx} className="w-full h-[150px] flex flex-col items-center justify-center p-1 shrink-0">
-                                                                    <div className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 shadow-sm bg-gray-100 transition-all duration-500 ${isTarget ? 'border-primary scale-110 shadow-[0_0_15px_rgba(232,106,51,0.4)]' : 'border-white'}`}>
+                                                                    <div className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 shadow-sm bg-gray-100 transition-all duration-500 ${isTarget ? 'border-gold scale-110 shadow-[0_0_15px_rgba(229,193,88,0.6)]' : 'border-white'}`}>
                                                                         <img src={item.img} onError={handleImageError} className="w-full h-full object-cover" alt={item.name} />
                                                                     </div>
                                                                     <span className={`mt-2 font-heading italic font-bold text-xs sm:text-sm leading-tight tracking-wide text-center line-clamp-2 px-1 ${isTarget ? 'text-primary scale-110' : 'text-gray-800'}`}>
@@ -626,68 +1066,57 @@
                                                             );
                                                         })}
                                                     </motion.div>
-                                                    
                                                     {slotState === 'done' && (
-                                                        <motion.div 
+                                                        <motion.div
                                                             initial={{ opacity: 0 }}
                                                             animate={{ opacity: [0, 1, 0.5, 1] }}
                                                             transition={{ duration: 0.8, repeat: 2 }}
-                                                            className="absolute inset-0 rounded-lg border-2 border-primary shadow-[inset_0_0_15px_rgba(232,106,51,0.2)] pointer-events-none z-30"
+                                                            className="absolute inset-0 rounded-lg border-2 border-gold shadow-[inset_0_0_15px_rgba(229,193,88,0.35)] pointer-events-none z-30"
                                                         />
                                                     )}
                                                 </div>
                                             ))}
                                         </div>
 
-                                        <div className="w-full mt-6 bg-[#FDFBF7] p-4 sm:p-5 rounded-2xl border border-white shadow-[0_10px_30px_rgba(0,0,0,0.1),inset_0_0_10px_rgba(0,0,0,0.05)] relative z-20 flex flex-col gap-4">
-                                            
-                                            {/* YATAY JETON YUVASI */}
+                                        <div className="w-full mt-6 bg-[#FDFBF7] p-4 sm:p-5 rounded-2xl border border-gold/30 shadow-[0_10px_30px_rgba(0,0,0,0.12)] relative z-20 flex flex-col gap-4">
                                             <div className="flex flex-col items-center -mt-2 mb-1 relative z-30">
-                                                <div 
+                                                <div
                                                     ref={coinSlotRef}
-                                                    className={`relative w-28 h-8 bg-gradient-to-b from-gray-300 to-gray-500 rounded-lg border-2 border-gray-400 shadow-[inset_0_2px_5px_rgba(0,0,0,0.3),0_5px_10px_rgba(0,0,0,0.3)] flex items-center justify-center transition-all duration-300 ${isDraggingToken ? 'shadow-[0_0_25px_#EAB308] border-yellow-400 scale-110' : ''}`}
+                                                    className={`relative w-28 h-8 bg-gradient-to-b from-gray-300 to-gray-500 rounded-lg border-2 border-gray-400 shadow-[inset_0_2px_5px_rgba(0,0,0,0.3),0_5px_10px_rgba(0,0,0,0.3)] flex items-center justify-center transition-all duration-300 ${isDraggingToken ? 'shadow-[0_0_25px_#E5C158] border-gold scale-110' : ''}`}
                                                 >
-                                                    <div className={`w-20 h-1.5 rounded-full shadow-[inset_0_5px_10px_rgba(0,0,0,1)] transition-all duration-300 ${slotState === 'need_token' ? 'bg-yellow-800 shadow-[0_0_15px_#EAB308,inset_0_5px_10px_rgba(0,0,0,1)]' : 'bg-black'}`}></div>
-                                                    
+                                                    <div className={`w-20 h-1.5 rounded-full shadow-[inset_0_5px_10px_rgba(0,0,0,1)] transition-all duration-300 ${slotState === 'need_token' ? 'bg-yellow-700 shadow-[0_0_15px_#E5C158,inset_0_5px_10px_rgba(0,0,0,1)]' : 'bg-black'}`}></div>
                                                     <AnimatePresence>
                                                         {(slotState === 'need_token' && !isDraggingToken) && (
-                                                            <motion.div 
-                                                                initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                                                                className="absolute bottom-full mb-1 flex flex-col items-center pointer-events-none"
-                                                            >
-                                                                <span className="text-yellow-600 font-bold text-[9px] sm:text-[10px] uppercase tracking-widest bg-white/90 px-2 py-0.5 rounded shadow-sm border border-yellow-200">Buraya At</span>
-                                                                <i data-lucide="arrow-down" className="w-3 h-3 text-yellow-600 animate-bounce"></i>
+                                                            <motion.div initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="absolute bottom-full mb-1 flex flex-col items-center pointer-events-none">
+                                                                <span className="text-[#8B6914] font-bold text-[9px] sm:text-[10px] uppercase tracking-widest bg-white/95 px-2 py-0.5 rounded shadow-sm border border-gold/40">Buraya At</span>
+                                                                <i data-lucide="arrow-down" className="w-3 h-3 text-[#8B6914] animate-bounce"></i>
                                                             </motion.div>
                                                         )}
                                                     </AnimatePresence>
                                                 </div>
                                             </div>
 
-                                            <div className="w-full bg-[#1A1A1A] h-12 rounded-xl border-[3px] border-gray-300 shadow-[inset_0_5px_15px_rgba(0,0,0,1)] flex items-center justify-center relative overflow-hidden">
-                                                <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyIiBoZWlnaHQ9IjIiPgo8cmVjdCB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjMTExIiAvPgo8L3N2Zz4=')] opacity-20 pointer-events-none"></div>
-                                                <div className={`absolute inset-0 bg-primary/10 transition-opacity duration-300 ${slotState === 'done' ? 'opacity-100' : 'opacity-0'}`}></div>
+                                            <div className="w-full bg-[#091A13] h-12 rounded-xl border-[3px] border-gold/40 shadow-[inset_0_5px_15px_rgba(0,0,0,1)] flex items-center justify-center relative overflow-hidden">
                                                 <span className={`font-body font-medium text-[10px] sm:text-xs tracking-[0.2em] uppercase drop-shadow-[0_0_8px_currentColor] z-10 ${
-                                                    slotState === 'need_token' ? 'text-yellow-400 font-bold' :
-                                                    slotState === 'idle' ? 'text-[#4ade80] animate-pulse font-bold' : 
-                                                    slotState === 'spinning' ? 'text-[#facc15]' : 'text-primary font-bold animate-bounce'
+                                                    slotState === 'need_token' ? 'text-gold font-bold' :
+                                                    slotState === 'idle' ? 'text-[#4ade80] animate-pulse font-bold' :
+                                                    slotState === 'spinning' ? 'text-[#facc15]' : 'text-gold font-bold animate-bounce'
                                                 }`}>
-                                                    {slotState === 'need_token' ? 'JETON SÜRÜKLEYİN' : 
-                                                     slotState === 'idle' ? 'SİSTEM HAZIR. BUTONA BAS!' : 
+                                                    {slotState === 'need_token' ? 'JETON SÜRÜKLEYİN' :
+                                                     slotState === 'idle' ? 'SİSTEM HAZIR. BUTONA BAS!' :
                                                      slotState === 'spinning' ? 'SEÇİLİYOR...' : 'AFİYET OLSUN!'}
                                                 </span>
                                             </div>
 
-                                            {/* ATARİ STİLİ FİZİKSEL BUTONLAR */}
                                             <div className="flex items-center justify-around gap-2 mt-4 mb-2">
-                                                {/* İPTAL BUTONU (KIRMIZI) */}
                                                 <div className="flex flex-col items-center">
-                                                    <div className="p-2 rounded-full bg-gradient-to-b from-[#2A2A2A] to-[#1A1A1A] shadow-[inset_0_4px_8px_rgba(0,0,0,0.8),0_2px_4px_rgba(255,255,255,0.1)]">
-                                                        <button 
+                                                    <div className="p-2 rounded-full bg-gradient-to-b from-[#2A2A2A] to-[#1A1A1A] shadow-[inset_0_4px_8px_rgba(0,0,0,0.8)]">
+                                                        <button
                                                             onClick={() => { SoundEngine.playClick(); (slotState === 'idle' || slotState === 'need_token') && setIsSlotModalOpen(false); }}
                                                             disabled={slotState === 'spinning'}
                                                             className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-full transition-all duration-150 flex items-center justify-center outline-none border-2 border-red-900/50 ${
-                                                                (slotState === 'idle' || slotState === 'need_token') 
-                                                                ? 'bg-gradient-to-b from-red-400 to-red-600 shadow-[0_6px_0_#7f1d1d,0_10px_15px_rgba(0,0,0,0.5),inset_0_4px_8px_rgba(255,255,255,0.5)] active:shadow-[0_0px_0_#7f1d1d,0_0px_0px_rgba(0,0,0,0.5),inset_0_2px_4px_rgba(255,255,255,0.4)] active:translate-y-[6px] cursor-pointer hover:from-red-300 hover:to-red-500 hover:brightness-110' 
+                                                                (slotState === 'idle' || slotState === 'need_token')
+                                                                ? 'bg-gradient-to-b from-red-500 to-red-700 shadow-[0_6px_0_#7f1d1d,0_10px_15px_rgba(0,0,0,0.5),inset_0_4px_8px_rgba(255,255,255,0.45)] active:shadow-none active:translate-y-[6px] cursor-pointer hover:brightness-110'
                                                                 : 'bg-gradient-to-b from-red-800 to-red-900 shadow-[0_2px_0_#450a0a] translate-y-[4px] cursor-not-allowed opacity-80'
                                                             }`}
                                                         >
@@ -696,26 +1125,22 @@
                                                     </div>
                                                 </div>
 
-                                                {/* ÇEVİR BUTONU (YEŞİL) */}
                                                 <div className="flex flex-col items-center">
-                                                    <div className="p-2.5 rounded-full bg-gradient-to-b from-[#2A2A2A] to-[#1A1A1A] shadow-[inset_0_4px_10px_rgba(0,0,0,0.8),0_2px_4px_rgba(255,255,255,0.1)]">
-                                                        <button 
+                                                    <div className="p-2.5 rounded-full bg-gradient-to-b from-[#2A2A2A] to-[#1A1A1A] shadow-[inset_0_4px_10px_rgba(0,0,0,0.8)]">
+                                                        <button
                                                             onClick={handleSpin}
                                                             disabled={slotState !== 'idle'}
-                                                            className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-full transition-all duration-150 flex items-center justify-center outline-none border-2 border-green-900/50 ${
-                                                                slotState === 'idle' 
-                                                                ? 'bg-gradient-to-b from-green-400 to-green-600 shadow-[0_8px_0_#14532d,0_15px_20px_rgba(0,0,0,0.5),inset_0_6px_12px_rgba(255,255,255,0.5)] active:shadow-[0_0px_0_#14532d,0_0px_0px_rgba(0,0,0,0.5),inset_0_3px_5px_rgba(255,255,255,0.4)] active:translate-y-[8px] cursor-pointer hover:from-green-300 hover:to-green-500 hover:brightness-110' 
-                                                                : 'bg-gradient-to-b from-green-800 to-green-900 shadow-[0_2px_0_#052e16] translate-y-[6px] cursor-not-allowed opacity-80'
+                                                            className={`relative w-20 h-20 sm:w-24 sm:h-24 rounded-full transition-all duration-150 flex items-center justify-center outline-none border-2 border-emerald-950/60 ${
+                                                                slotState === 'idle'
+                                                                ? 'bg-gradient-to-b from-emerald-500 to-emerald-700 shadow-[0_8px_0_#064e3b,0_15px_20px_rgba(0,0,0,0.5),inset_0_6px_12px_rgba(255,255,255,0.45)] active:shadow-none active:translate-y-[8px] cursor-pointer hover:brightness-110'
+                                                                : 'bg-gradient-to-b from-emerald-800 to-emerald-950 shadow-[0_2px_0_#022c22] translate-y-[6px] cursor-not-allowed opacity-80'
                                                             }`}
                                                         >
                                                             <span className="font-heading italic font-bold text-white text-xl sm:text-2xl drop-shadow-md">ÇEVİR</span>
                                                             <AnimatePresence>
                                                                 {slotState === 'idle' && (
-                                                                    <motion.div 
-                                                                        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} 
-                                                                        className="absolute -top-10 left-1/2 -translate-x-1/2 pointer-events-none animate-bounce"
-                                                                    >
-                                                                        <i data-lucide="arrow-down" className="w-6 h-6 text-green-500 drop-shadow-md filter drop-shadow-[0_0_8px_rgba(34,197,94,0.8)]"></i>
+                                                                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute -top-10 left-1/2 -translate-x-1/2 pointer-events-none animate-bounce">
+                                                                        <i data-lucide="arrow-down" className="w-6 h-6 text-gold drop-shadow-[0_0_8px_rgba(229,193,88,0.9)]"></i>
                                                                     </motion.div>
                                                                 )}
                                                             </AnimatePresence>
@@ -726,26 +1151,28 @@
                                         </div>
                                     </div>
                                 </motion.div>
-                                
+
                                 {slotState === 'done' && (
                                     <div className="absolute inset-0 pointer-events-none flex items-center justify-center z-[100] overflow-hidden">
                                         {[...Array(60)].map((_, i) => {
                                             const angle = (i / 60) * Math.PI * 2;
                                             const velocity = 300 + Math.random() * 400;
-                                            const colors = ['bg-primary', 'bg-white', 'bg-orange-300', 'bg-yellow-200'];
-                                            const bgColor = colors[i % colors.length];
+                                            const glyphs = ['❄️', '✨', '★', '●'];
+                                            const colors = ['text-gold', 'text-white', 'text-red-400', 'text-emerald-300'];
                                             return (
                                                 <motion.div
                                                     key={i}
                                                     initial={{ opacity: 1, scale: 0, x: 0, y: 0, rotate: 0 }}
-                                                    animate={{ 
-                                                        opacity: [1, 1, 0], scale: Math.random() * 1.5 + 0.5,
-                                                        x: Math.cos(angle) * velocity, y: (Math.sin(angle) * velocity) + (Math.random() * 500), 
+                                                    animate={{
+                                                        opacity: [1, 1, 0], scale: Math.random() * 1.4 + 0.6,
+                                                        x: Math.cos(angle) * velocity, y: (Math.sin(angle) * velocity) + (Math.random() * 480),
                                                         rotate: Math.random() * 720
                                                     }}
                                                     transition={{ duration: 2.5, ease: "easeOut" }}
-                                                    className={`absolute w-3 h-3 md:w-4 md:h-4 rounded-sm sm:rounded-full ${bgColor} shadow-sm`}
-                                                />
+                                                    className={`absolute text-sm sm:text-base font-bold ${colors[i % colors.length]} drop-shadow`}
+                                                >
+                                                    {glyphs[i % glyphs.length]}
+                                                </motion.div>
                                             );
                                         })}
                                     </div>
@@ -758,12 +1185,12 @@
                     <AnimatePresence>
                         {selectedItem && (
                             <div className="fixed inset-0 z-50 flex items-end justify-center px-0">
-                                <motion.div 
+                                <motion.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
                                     onClick={() => { SoundEngine.playClick(); setSelectedItem(null); }}
-                                    className="absolute inset-0 bg-black/40 backdrop-blur-md"
+                                    className="absolute inset-0 bg-black/55 backdrop-blur-md"
                                 />
                                 <motion.div
                                     initial={{ y: "100%" }}
@@ -779,16 +1206,17 @@
                                             setSelectedItem(null);
                                         }
                                     }}
-                                    className="relative w-full max-w-2xl bg-cream rounded-t-[2.5rem] overflow-hidden shadow-[0_-20px_50px_rgba(0,0,0,0.2)] flex flex-col max-h-[90vh]"
+                                    className="relative w-full max-w-2xl bg-cream rounded-t-[2.5rem] overflow-hidden shadow-[0_-20px_50px_rgba(0,0,0,0.35)] border-t-2 border-gold/40 flex flex-col max-h-[90vh]"
                                 >
                                     <div className="w-full pt-3 pb-2 flex justify-center cursor-grab active:cursor-grabbing touch-none shrink-0">
                                         <div className="w-12 h-1.5 bg-gray-300 rounded-full"></div>
                                     </div>
-                                    
+
                                     <div className="overflow-y-auto no-scrollbar p-6 pt-2 pb-10">
-                                        <div className="relative w-full aspect-video rounded-[2rem] overflow-hidden mb-6 shadow-md shrink-0 bg-gray-200">
+                                        <div className="relative w-full aspect-video rounded-[2rem] overflow-hidden mb-6 shadow-md shrink-0 bg-gray-200 ring-1 ring-gold/30">
                                             <img src={selectedItem.imgWide || selectedItem.img} onError={handleImageError} className="w-full h-full object-cover" alt={selectedItem.name} />
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+                                            {isHotDrink(selectedItem._cat, selectedItem) && <SteamOverlay large={true} />}
                                         </div>
 
                                         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
@@ -796,8 +1224,8 @@
                                                 <div className="flex-1 pr-4">
                                                     <h2 className="font-heading text-4xl md:text-5xl italic font-bold text-darkText mb-3 leading-none">{selectedItem.name}</h2>
                                                     <div className="flex flex-wrap gap-2">
-                                                        {selectedItem.tags.map(t => (
-                                                            <span key={t} className="px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-[9px] uppercase tracking-widest text-primary font-bold">{t}</span>
+                                                        {(selectedItem.tags || []).map(t => (
+                                                            <span key={t} className="px-3 py-1 bg-primary/10 border border-primary/25 rounded-full text-[9px] uppercase tracking-widest text-primary font-bold">{t}</span>
                                                         ))}
                                                     </div>
                                                 </div>
@@ -810,9 +1238,9 @@
                                                 "{selectedItem.desc}"
                                             </p>
 
-                                            <button 
+                                            <button
                                                 onClick={() => { SoundEngine.playClick(); setSelectedItem(null); }}
-                                                className="w-full py-4 bg-primary text-white font-bold rounded-2xl text-sm uppercase tracking-[0.2em] shadow-[0_10px_20px_rgba(232,106,51,0.3)] transition-transform active:scale-95"
+                                                className="w-full py-4 bg-gradient-to-r from-[#113024] to-[#1B4937] text-gold font-bold rounded-2xl text-sm uppercase tracking-[0.2em] border border-gold/40 shadow-lg transition-transform active:scale-95"
                                             >
                                                 Kapat
                                             </button>
