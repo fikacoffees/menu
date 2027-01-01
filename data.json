@@ -655,6 +655,15 @@
   ],
   "Pastalar": [
     {
+      "name": "Magnolia",
+      "price": "210₺",
+      "desc": "",
+      "img": "images/magnolia-1798797255099-square.jpg",
+      "imgWide": "images/magnolia-1798797255099-wide.jpg",
+      "tags": [],
+      "isActive": true
+    },
+    {
       "name": "Cookie Pie",
       "price": "310₺",
       "desc": "Cookie kurabiye arasında mükemmel nutella lezzetiyle",
