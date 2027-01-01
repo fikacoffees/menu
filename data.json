@@ -655,6 +655,15 @@
   ],
   "Pastalar": [
     {
+      "name": "Cookie Pie",
+      "price": "310₺",
+      "desc": "Cookie kurabiye arasında mükemmel nutella lezzetiyle",
+      "img": "images/cookie-pie-1798796539083-square.jpg",
+      "imgWide": "images/cookie-pie-1798796539083-wide.jpg",
+      "tags": [],
+      "isActive": true
+    },
+    {
       "name": "İsveç Keki",
       "price": "310₺",
       "desc": "Hafif ve akışkan çikolata hazzı",
