@@ -811,7 +811,7 @@
         "Sıcak Tatlı",
         "Çikolatalı"
       ],
-      "isActive": true
+      "isActive": false
     },
     {
       "name": "Tiramisu",
