@@ -655,6 +655,15 @@
   ],
   "Pastalar": [
     {
+      "name": "İsveç Keki",
+      "price": "310₺",
+      "desc": "Hafif ve akışkan çikolata hazzı",
+      "img": "images/isvec-keki-1798796407089-square.jpg",
+      "imgWide": "images/isvec-keki-1798796407089-wide.jpg",
+      "tags": [],
+      "isActive": true
+    },
+    {
       "name": "Limonlu Cheesecake",
       "price": "310₺",
       "desc": "Eşsiz bir klasik.",
